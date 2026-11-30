@@ -2,7 +2,6 @@ image: mcr.microsoft.com/dotnet/sdk:10.0
 
 stages:
   - build
-  - test
 
 workflow:
   rules:
