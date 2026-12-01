@@ -10,11 +10,12 @@ build:
   stage: build
   image: mcr.microsoft.com/dotnet/sdk:10.0
   script:
-    - dotnet restore
-    - dotnet build --no-restore -c Release
+    - dotnet --info
+    - dotnet restore InternetMarket.sln
+    - dotnet build InternetMarket.sln --no-restore -c Release
 
 test:
   stage: test
   image: mcr.microsoft.com/dotnet/sdk:10.0
   script:
-    - dotnet test --no-restore -c Release
+    - dotnet test InternetMarket.sln --configuration Release --logger "console;verbosity=normal"
