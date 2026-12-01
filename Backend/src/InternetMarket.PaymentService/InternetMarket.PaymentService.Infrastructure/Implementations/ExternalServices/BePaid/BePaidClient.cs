@@ -64,7 +64,7 @@ public class BePaidClient : IPaymentGateway
                 },
                 Settings = new Settings
                 {
-                    ReturnUrl = $"{_frontendOptions.BaseUrl}/payment/return",
+                    ReturnUrl = $"{_frontendOptions.BaseUrl}/orders",
                     SuccessUrl = $"{_frontendOptions.BaseUrl}/payment/success",
                     DeclineUrl = $"{_frontendOptions.BaseUrl}/payment/decline",
                     FailUrl = $"{_frontendOptions.BaseUrl}/payment/fail",
