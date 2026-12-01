@@ -1,7 +1,10 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
-COPY . .
+COPY ["Backend/src/InternetMarket.Gateway/InternetMarket.Gateway.csproj", "Backend/src/InternetMarket.Gateway/"]
+
 RUN dotnet restore "Backend/src/InternetMarket.Gateway/InternetMarket.Gateway.csproj"
+
+COPY . .
 RUN dotnet publish "Backend/src/InternetMarket.Gateway/InternetMarket.Gateway.csproj" -c Release -o /app/publish
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
