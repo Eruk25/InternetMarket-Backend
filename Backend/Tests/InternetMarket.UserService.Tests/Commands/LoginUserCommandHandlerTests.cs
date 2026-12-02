@@ -45,7 +45,7 @@ public class LoginUserCommandHandlerTests
     {
 
         var command = CreateCommand();
-        User user = null;
+        User? user = null;
 
         _userRepository
             .Setup(x => x.GetByEmailAsync(It.Is<Email>(email => email.Value == command.Email)))
