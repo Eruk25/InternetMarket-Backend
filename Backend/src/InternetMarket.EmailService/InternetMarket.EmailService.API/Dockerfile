@@ -8,7 +8,7 @@ COPY ["Backend/src/InternetMarket.Contracts/InternetMarket.Contracts.csproj", "B
 RUN dotnet restore "Backend/src/InternetMarket.EmailService/InternetMarket.EmailService.API/InternetMarket.EmailService.API.csproj"
 
 COPY . .
-RUN dotnet publish "Backend/src/InternetMarket.EmailService/InternetMarket.EmailService.API/InternetMarket.EmailService.API.csproj" -c Release -o /app/publish --no-restore
+RUN dotnet publish "Backend/src/InternetMarket.EmailService/InternetMarket.EmailService.API/InternetMarket.EmailService.API.csproj" -c Release -o /app/publish
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 WORKDIR /app
