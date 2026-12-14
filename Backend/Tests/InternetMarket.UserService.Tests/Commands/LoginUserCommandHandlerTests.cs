@@ -13,7 +13,7 @@ public class LoginUserCommandHandlerTests
     private readonly Mock<ITokenGenerator> _tokenGenerator = new();
 
     [Fact]
-    public async Task Handle_ShouldReturnJwt_WhenCredentialsAreValid()
+    public async Task Handle_ShouldReturnJwt_WhenCredentialsAreValidAsync()
     {
         var command = CreateCommand();
         var user = CreateUser();
