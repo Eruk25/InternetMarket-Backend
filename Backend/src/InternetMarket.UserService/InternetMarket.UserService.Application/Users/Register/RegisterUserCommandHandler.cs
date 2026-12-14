@@ -36,6 +36,12 @@ namespace InternetMarket.UserService.Application.Users.Register
             if (request is null)
                 throw new ArgumentNullException(nameof(request));
 
+            if (await _userRepository.
+                ExistsByEmailAsync(
+                    Email.Create(request.Email),
+                    cancellationToken))
+                throw new InvalidOperationException("Email already exists");
+
             var user = new User(
                 new FullName(request.FirstName, request.LastName),
                 Email.Create(request.Email),
