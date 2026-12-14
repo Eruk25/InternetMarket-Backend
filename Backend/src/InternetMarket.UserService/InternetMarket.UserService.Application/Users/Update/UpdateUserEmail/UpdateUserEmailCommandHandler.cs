@@ -37,15 +37,15 @@ namespace InternetMarket.UserService.Application.Users.Update.UpdateUserEmail
             var emailVerificationToken = await _emailVerificationTokenRepository.GetByIdAsync(request.Token);
 
             if (emailVerificationToken is null || emailVerificationToken.ExpiresAt < DateTime.UtcNow)
-                throw new InvalidOperationException("Токен недействителен или истёк");
+                throw new InvalidOperationException("Token is invalid or expired");
 
             if (emailVerificationToken.UserId != request.UserId)
-                throw new InvalidOperationException("Токен не принадлежит этому пользователю");
+                throw new InvalidOperationException("Token does not belong to user");
 
             var user = await _userRepository.GetByIdAsync(emailVerificationToken.UserId);
 
             if (user is null)
-                throw new InvalidOperationException("Пользователь не найден");
+                throw new InvalidOperationException("User not found");
 
             user.UpdateEmail(Email.Create(emailVerificationToken.NewEmail));
             await _userRepository.UpdateAsync(user);
