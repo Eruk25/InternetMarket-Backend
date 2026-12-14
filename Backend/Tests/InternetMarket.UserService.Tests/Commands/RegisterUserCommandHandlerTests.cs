@@ -1,6 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-using Castle.DynamicProxy;
-using InternetMarket.Contracts.Events;
+﻿using InternetMarket.Contracts.Events;
 using InternetMarket.UserService.Application.Abstractions.EmailVerificationLinkFactory;
 using InternetMarket.UserService.Application.Abstractions.PasswordHasher;
 using InternetMarket.UserService.Application.Abstractions.Repositories;
@@ -11,7 +9,7 @@ using InternetMarket.UserService.Domain.ValueObjects;
 using MassTransit;
 using Moq;
 
-namespace InternetMarket.UserService.Tests;
+namespace InternetMarket.UserService.Tests.Commands;
 
 public class RegisterUserCommandHandlerTests
 {

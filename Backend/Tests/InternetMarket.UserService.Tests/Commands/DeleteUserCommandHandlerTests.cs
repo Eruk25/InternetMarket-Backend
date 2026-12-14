@@ -1,9 +1,10 @@
-using System.Runtime.InteropServices;
 using InternetMarket.UserService.Application.Abstractions.Repositories;
 using InternetMarket.UserService.Application.Users.Delete;
 using InternetMarket.UserService.Domain.Entities;
 using InternetMarket.UserService.Domain.ValueObjects;
 using Moq;
+
+namespace InternetMarket.UserService.Tests.Commands;
 
 public class DeleteUserCommandHandlerTests
 {

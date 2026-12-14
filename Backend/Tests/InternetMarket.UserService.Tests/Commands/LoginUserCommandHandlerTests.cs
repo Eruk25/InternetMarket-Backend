@@ -6,6 +6,8 @@ using InternetMarket.UserService.Domain.Entities;
 using InternetMarket.UserService.Domain.ValueObjects;
 using Moq;
 
+namespace InternetMarket.UserService.Tests.Commands;
+
 public class LoginUserCommandHandlerTests
 {
     private readonly Mock<IUserRepository> _userRepository = new();
