@@ -41,7 +41,7 @@ public class LoginUserCommandHandlerTests
     }
 
     [Fact]
-    public async Task Handle_ShouldThrow_WhenCredentialsAreInvalid()
+    public async Task Handle_ShouldThrow_WhenCredentialsAreInvalidAsync()
     {
 
         var command = CreateCommand();
