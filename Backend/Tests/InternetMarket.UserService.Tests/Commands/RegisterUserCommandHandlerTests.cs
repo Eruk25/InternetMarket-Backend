@@ -71,7 +71,7 @@ public class RegisterUserCommandHandlerTests
     }
 
     [Fact]
-    public async Task Handle_ShouldThrow_WhenEmailIsTaken()
+    public async Task Handle_ShouldThrow_WhenEmailIsTakenAsync()
     {
         var command = CreateCommand();
 
