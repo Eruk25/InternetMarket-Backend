@@ -48,5 +48,13 @@ namespace InternetMarket.UserService.Infrastructure.Persistence.Repositories
         {
             _context.Users.Remove(user);
         }
+
+        public async Task<bool> ExistsByEmailAsync(Email email, CancellationToken cancellationToken)
+        {
+            var isExists = await _context.Users.AnyAsync(u => u.Email == email, cancellationToken);
+
+            return isExists;
+        }
+
     }
 }
