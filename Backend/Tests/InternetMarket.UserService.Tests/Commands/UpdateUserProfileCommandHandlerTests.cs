@@ -16,7 +16,7 @@ public class UpdateUserProfileCommandHandlerTests
     public async Task Handle_ShouldUpdateUserProfile_WhenCredentialsAreValidAsync()
     {
         var user = CreateUser();
-        var command = CreateCommand(user.Id);
+        var command = CreateCommand(user.Id, "newFirstName", "newSecondName");
 
         _userRepository
             .Setup(x => x.GetByIdAsync(command.Id))
@@ -39,7 +39,7 @@ public class UpdateUserProfileCommandHandlerTests
     public async Task Handle_ShouldThrow_WhenUserIsNullAsync()
     {
         var user = CreateUser();
-        var command = CreateCommand(user.Id);
+        var command = CreateCommand(user.Id, "newFirstName", "newSecondName");
 
         _userRepository
             .Setup(x => x.GetByIdAsync(command.Id))
@@ -57,7 +57,7 @@ public class UpdateUserProfileCommandHandlerTests
     public async Task Handle_ShouldThrow_WhenCredentialsAreNullAsync()
     {
         var user = CreateUser();
-        var command = CreateCommand(user.Id);
+        var command = CreateCommand(user.Id, null, null);
 
         _userRepository
             .Setup(x => x.GetByIdAsync(command.Id))
@@ -70,9 +70,9 @@ public class UpdateUserProfileCommandHandlerTests
         _userRepository.Verify(x => x.UpdateAsync(It.IsAny<User>()), Times.Never());
         _unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
     }
-    private UpdateUserProfileCommand CreateCommand(Guid userId)
+    private UpdateUserProfileCommand CreateCommand(Guid userId, string? newFirstName, string? newSecondName)
     {
-        return new UpdateUserProfileCommand(userId, "newFirstName", "newSecondName");
+        return new UpdateUserProfileCommand(userId, newFirstName, newSecondName);
     }
     private UpdateUserProfileCommandHandler CreateHandler()
     {
