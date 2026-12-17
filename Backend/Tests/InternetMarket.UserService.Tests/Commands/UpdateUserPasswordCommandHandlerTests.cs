@@ -16,7 +16,7 @@ public class UpdateUserPasswordCommandHandlerTests
     private readonly Mock<IUnitOfWork> _unitOfWork = new();
     
     [Fact]
-    public async Task Handle_ShouldUpdatePassword_WhenTokenIsValid()
+    public async Task Handle_ShouldUpdatePassword_WhenTokenIsValidAsync()
     {
         var user = CreateUser();
         var command = CreateCommand(user.Email.Value);
