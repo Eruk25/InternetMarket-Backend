@@ -25,7 +25,7 @@ namespace InternetMarket.UserService.Application.Users.GetMe
             var user = await _userRepository.GetByIdAsync(request.UserId);
 
             if (user is null)
-                throw new InvalidOperationException($"Пользователь с id {request.UserId} не найден");
+                throw new KeyNotFoundException($"User with id {request.UserId} not found");
 
             return new GetMyProfileResponse(user.Id, user.FullName.FirstName, user.FullName.LastName, user.Email.Value, user.Role.Name);
         }
