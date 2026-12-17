@@ -20,7 +20,7 @@ namespace InternetMarket.UserService.Domain.ValueObjects
         public static Password Create(string password)
         {
             if (!IsValid(password))
-                throw new Exception("Пароль должен содержать минимум 8 символов");
+                throw new ArgumentException("Password must have at least 8 characters.");
             return new Password(password);
         }
     }
