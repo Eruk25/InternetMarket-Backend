@@ -1,8 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-
 namespace InternetMarket.UserService.Domain.ValueObjects
 {
     public class FullName
@@ -12,10 +7,10 @@ namespace InternetMarket.UserService.Domain.ValueObjects
         public FullName(string? firstName, string? lastName)
         {
             if (string.IsNullOrWhiteSpace(firstName) || string.IsNullOrWhiteSpace(lastName))
-                throw new ArgumentException("Имя обязательно");
+                throw new ArgumentException("Name is required");
 
-            FirstName = firstName;
-            LastName = lastName;
+            FirstName = firstName.Trim();
+            LastName = lastName.Trim();
         }
 
         public string GetShortName() => $"{FirstName} {LastName[0]}.";

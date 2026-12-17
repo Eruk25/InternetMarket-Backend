@@ -34,13 +34,16 @@ namespace InternetMarket.UserService.Application.Users.Update.UpdateUserPassword
 
             var token = await _resetPasswordTokenRepository.GetByIdAsync(Guid.Parse(request.ResetCode));
 
-            if (token is null)
-                throw new Exception("Токен недействителен или истёк");
+            if (token is null || token.ExpiresAt < DateTime.UtcNow)
+                throw new InvalidOperationException("Token is invalid or expired");
 
             var user = await _userRepository.GetByEmailAsync(Email.Create(request.Email));
 
             if (user is null)
-                throw new KeyNotFoundException("Пользователь не найден");
+                throw new KeyNotFoundException("User not found");
+            
+            if(token.UserId != user.Id)
+                throw new InvalidOperationException("Token is not belong to user");
 
             var hashedPassword = _passwordHasher.HashPassword(request.NewPassword);
             user.UpdatePassword(Password.Create(hashedPassword));

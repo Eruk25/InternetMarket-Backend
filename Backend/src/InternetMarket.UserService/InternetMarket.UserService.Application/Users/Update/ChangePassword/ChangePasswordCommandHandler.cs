@@ -27,10 +27,10 @@ namespace InternetMarket.UserService.Application.Users.Update.ChangePassword
             var user = await _userRepository.GetByIdAsync(request.UserId);
 
             if (user is null)
-                throw new KeyNotFoundException($"Пользователь с id {request.UserId} не найден");
+                throw new KeyNotFoundException($"User with id {request.UserId} not found");
 
             if (!_passwordHasher.VerifyPassword(request.OldPassword, user.Password.Value))
-                throw new UnauthorizedAccessException("Текущий пароль неверен");
+                throw new UnauthorizedAccessException("Old password is incorrect");
 
             var hashedPassword = _passwordHasher.HashPassword(request.NewPassword);
             user.UpdatePassword(Password.Create(hashedPassword));

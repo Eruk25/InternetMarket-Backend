@@ -1,7 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using InternetMarket.UserService.Application.Abstractions.Repositories;
 using InternetMarket.UserService.Application.Abstractions.UnitOfWork;
 using InternetMarket.UserService.Domain.ValueObjects;
@@ -28,7 +24,7 @@ namespace InternetMarket.UserService.Application.Users.Update.UpdateUserProfile
             var user = await _userRepository.GetByIdAsync(request.Id);
 
             if (user is null)
-                throw new InvalidOperationException($"Пользователь с id {request.Id} не найден");
+                throw new InvalidOperationException($"User with id {request.Id} not found");
 
             var fullName = new FullName(request.FirstName, request.LastName);
             user.UpdateName(fullName);

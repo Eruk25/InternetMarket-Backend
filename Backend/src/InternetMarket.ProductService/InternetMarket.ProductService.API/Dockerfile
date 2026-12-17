@@ -1,7 +1,13 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
-COPY . .
+COPY ["Backend/src/InternetMarket.ProductService/InternetMarket.ProductService.API/InternetMarket.ProductService.API.csproj", "Backend/src/InternetMarket.ProductService/InternetMarket.ProductService.API/"]
+COPY ["Backend/src/InternetMarket.ProductService/InternetMarket.ProductService.Infrastructure/InternetMarket.ProductService.Infrastructure.csproj", "Backend/src/InternetMarket.ProductService/InternetMarket.ProductService.Infrastructure/"]
+COPY ["Backend/src/InternetMarket.ProductService/InternetMarket.ProductService.Domain/InternetMarket.ProductService.Domain.csproj", "Backend/src/InternetMarket.ProductService/InternetMarket.ProductService.Domain/"]
+COPY ["Backend/src/InternetMarket.ProductService/InternetMarket.ProductService.Application/InternetMarket.ProductService.Application.csproj", "Backend/src/InternetMarket.ProductService/InternetMarket.ProductService.Application/"]
+
 RUN dotnet restore "Backend/src/InternetMarket.ProductService/InternetMarket.ProductService.API/InternetMarket.ProductService.API.csproj"
+
+COPY . .
 RUN dotnet publish "Backend/src/InternetMarket.ProductService/InternetMarket.ProductService.API/InternetMarket.ProductService.API.csproj" -c Release -o /app/publish
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
