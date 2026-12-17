@@ -53,6 +53,7 @@ public class UpdateUserProfileCommandHandlerTests
         _unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
     }
 
+    [Fact]
     public async Task Handle_ShouldThrow_WhenCredentialsAreNullAsync()
     {
         var user = CreateUser();
