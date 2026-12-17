@@ -22,7 +22,7 @@ namespace InternetMarket.UserService.Domain.ValueObjects
         public static Email Create(string value)
         {
             if (!IsValid(value))
-                throw new Exception("Неверный формат email");
+                throw new ArgumentException("Invalid email format.");
             return new Email(value);
         }
     }
